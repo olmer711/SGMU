@@ -241,6 +241,8 @@ const carbohydrateQuestions = carbohydrateQuestionData.questions.map(([number, t
   type: type === 'multi' || correct.length > 1 ? 'multi' : 'single',
   options: optionTexts.map((optionText, index) => ({ text: optionText, correct: correct.includes(index + 1) }))
 }));
+const carbohydrateQ5 = carbohydrateQuestions.find(question => question.number === 5);
+if (carbohydrateQ5) carbohydrateQ5.options.forEach((option, index) => { option.correct = index === 0 || index === 3; });
 const carbohydrateQ10 = carbohydrateQuestions.find(question => question.number === 10);
 if (carbohydrateQ10) carbohydrateQ10.options.forEach((option, index) => { option.correct = index === 1 || index === 3; });
 const carbohydrateQ49 = carbohydrateQuestions.find(question => question.number === 49);
@@ -264,6 +266,7 @@ if (carbohydrateQ50) {
 }
 const carbohydrateQ61 = carbohydrateQuestions.find(question => question.number === 61);
 if (carbohydrateQ61) {
+  carbohydrateQ61.options.forEach((option, index) => { option.correct = index > 0; });
   carbohydrateQ61.options[2].text = 'на этапе (Ацетил-КоА → CO₂+H₂O) синтезируется 24 моль АТФ';
   carbohydrateQ61.options[3].text = 'выход АТФ при окислении 1 моль глюкозы до CO₂ и H₂O составляет 36 - 38 моль АТФ';
 }
@@ -272,6 +275,10 @@ if (carbohydrateQ65) {
   carbohydrateQ65.options[2].text = 'превращается в пируват (при доступности кислорода), который вступает в общий путь катаболизма, окисляясь до CO₂ и H₂O';
   carbohydrateQ65.options[3].text = 'является акцептором водорода в цитозольной реакции, обеспечивая регенерацию NAD⁺';
 }
+const carbohydrateQ68 = carbohydrateQuestions.find(question => question.number === 68);
+if (carbohydrateQ68) carbohydrateQ68.options.forEach((option, index) => { option.correct = index === 1 || index === 2; });
+const carbohydrateQ73 = carbohydrateQuestions.find(question => question.number === 73);
+if (carbohydrateQ73) carbohydrateQ73.options.forEach((option, index) => { option.correct = index === 0 || index === 1; });
 const carbohydrateQ75 = carbohydrateQuestions.find(question => question.number === 75);
 if (carbohydrateQ75) {
   carbohydrateQ75.text = 'NAD⁺ В АЭРОБНОМ ГЛИКОЛИЗЕ:';
@@ -281,9 +288,11 @@ if (carbohydrateQ75) {
 }
 const carbohydrateQ109 = carbohydrateQuestions.find(question => question.number === 109);
 if (carbohydrateQ109) {
+  carbohydrateQ109.options[0].text = 'НАДФН₂, CO₂, пентозофосфаты';
   carbohydrateQ109.options[1].text = 'CO₂, H₂O, АТФ';
   carbohydrateQ109.options[2].text = 'ФАДН₂, CO₂, пентозофосфаты';
   carbohydrateQ109.options[3].text = 'лактат, АТФ';
+  carbohydrateQ109.options[4].text = 'НАДН₂, CO₂, пентозофосфаты';
 }
 const carbohydrateQ118 = carbohydrateQuestions.find(question => question.number === 118);
 if (carbohydrateQ118) {
@@ -291,6 +300,8 @@ if (carbohydrateQ118) {
   carbohydrateQ118.options[1].text = 'лактат, АТФ';
   carbohydrateQ118.options[3].text = 'АТФ, CO₂, NH₃';
 }
+const carbohydrateQ132 = carbohydrateQuestions.find(question => question.number === 132);
+if (carbohydrateQ132) carbohydrateQ132.options.forEach((option, index) => { option.correct = index === 3 || index === 5; });
 const carbohydrateQ157 = carbohydrateQuestions.find(question => question.number === 157);
 if (carbohydrateQ157) {
   carbohydrateQ157.options[0].text = 'глюкоза, N-ацетилгалактозамин и остатки H₂SO₄';
